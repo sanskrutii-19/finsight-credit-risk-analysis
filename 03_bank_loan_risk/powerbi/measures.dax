@@ -1,0 +1,6 @@
+Loans = DISTINCTCOUNT(loans_clean[loan_id])
+Principal Issued = SUM(loans_clean[loan_amount])
+Defaulted Loans = CALCULATE([Loans], loans_clean[loan_status] = "Default")
+Default Rate = DIVIDE([Defaulted Loans], [Loans], 0)
+Defaulted Principal = CALCULATE([Principal Issued], loans_clean[loan_status] = "Default")
+Average Loan Amount = DIVIDE([Principal Issued], [Loans], 0)
